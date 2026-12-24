@@ -155,7 +155,7 @@ set_disabled_simple_block() {
   fi
 
   # If <disabled> exists in the block, replace first occurrence
-  if awk "/<${tag}>/{f=1} f&&/<disabled>/{print; exit} /<\/${tag}>/{f=0}" "$CONF" | grep -q "<disabled>"; then
+  if awk "/<${tag}>/{f=1} f&&/<disabled>/{print; exit} /<\/${tag}>/{f=0}" "$CONF" | grep "<disabled>" >/dev/null; then
     awk -v t="$tag" -v v="$want_disabled" '
       BEGIN{f=0;done=0}
       $0 ~ "<"t">" {f=1}
@@ -188,7 +188,7 @@ disable_syscollector_any_shape() {
 
   # Case B: <wodle name="syscollector">...</wodle>
   if grep -q '<wodle name="syscollector">' "$CONF"; then
-    if awk '/<wodle name="syscollector">/{f=1} f&&/<disabled>/{print; exit} /<\/wodle>/{f=0}' "$CONF" | grep -q "<disabled>"; then
+    if awk '/<wodle name="syscollector">/{f=1} f&&/<disabled>/{print; exit} /<\/wodle>/{f=0}' "$CONF" | grep "<disabled>" >/dev/null; then
       awk '
         BEGIN{f=0;done=0}
         /<wodle name="syscollector">/{f=1}

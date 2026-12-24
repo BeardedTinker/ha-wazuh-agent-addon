@@ -1,5 +1,12 @@
 # Changelog
 
+## [1.2.7](https://github.com/BeardedTinker/ha-wazuh-agent-addon/compare/v1.2.6...v1.2.7) (2026-12-24)
+
+
+### Bug Fixes
+
+* **deps:** update dependency wazuh-agent to v4.14.12-1 ([#60](https://github.com/BeardedTinker/ha-wazuh-agent-addon/issues/60)) ([00b8fae](https://github.com/BeardedTinker/ha-wazuh-agent-addon/commit/00b8fae24bcf7480410275d95c6c84063ce5e5ec))
+
 ## [1.2.6](https://github.com/BeardedTinker/ha-wazuh-agent-addon/compare/v1.2.5...v1.2.6) (2026-11-25)
 
 - Bundled Wazuh Agent: 4.14.10-1
